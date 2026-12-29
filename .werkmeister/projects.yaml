@@ -1,0 +1,7 @@
+# Projects every werkmeister user here shares. No email, default, secret or machine path:
+# those go in your own ~/.werkmeister/config.yaml (`werkmeister project add` asks for them).
+projects:
+  werkmeister:
+    tracker: { id: jira, site: https://jory-group.atlassian.net, project: SW }
+    board: { id: 1, ready: To Do }
+    repos: [werkmeister, sandbox-standards]
