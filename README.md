@@ -134,6 +134,10 @@ from its STANDARD.md, every `ap-*` file additionally carrying an inline don't-li
 
 There is no CI here yet, so run it on your change before you open a pull request.
 
-It does not read `projects.yaml`, and no command checks that file before a merge, so review it
-with care. One email, `default` or secret-looking key makes werkmeister ignore the whole file.
-After you pull a change to it, `werkmeister machine config --check` names what is wrong.
+It also fails on a `.werkmeister/projects.yaml` that werkmeister would refuse: one email, `default`
+or secret-looking key makes werkmeister ignore the whole file. An older werkmeister does not check
+that file and still says all is well, so update werkmeister first.
+
+A relative link in a standard or its `references/` that points at nothing, or leaves this repo,
+gives a warning. Link another standard as `../<domain>/STANDARD.md`, and a file in another repo
+by its full URL.

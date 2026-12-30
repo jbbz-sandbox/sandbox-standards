@@ -20,7 +20,7 @@ summary: Security for server code — secrets, input at trust boundaries, SSRF, 
 # Security standard
 
 For server code: services, CLIs, workers and scripts. Code that runs only in the browser
-can skip it. The shared comment rubric ([comments.md](comments.md)) applies in full.
+can skip it. The shared comment rubric ([comments](../comments/STANDARD.md)) applies in full.
 
 ## Rules
 
@@ -36,8 +36,8 @@ can skip it. The shared comment rubric ([comments.md](comments.md)) applies in f
 
 - **Parse outside data where it enters.** A request, webhook, queue message, file or
   another service's reply is checked against a schema at the boundary, and the code after
-  it uses only the parsed value. The REST form is in [service.md](service.md), and server
-  functions are in [react-19.md](react-19.md).
+  it uses only the parsed value. The REST form is in [service](../service/STANDARD.md), and server
+  functions are in [react-19](../react-19/STANDARD.md).
 - **A URL built from input is checked before the request.** Match its host against a list
   of allowed hosts. When any host must be allowed, refuse private, loopback and link-local
   addresses (cloud metadata is `169.254.169.254`), checking the address actually connected

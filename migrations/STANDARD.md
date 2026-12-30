@@ -18,7 +18,7 @@ summary: Database migrations — expand/contract, a tested way back, no silent d
 # Migrations standard
 
 For changes to a database that holds data. It adds the database steps to the rollout rules
-in [engineering.md](engineering.md). The shared comment rubric ([comments.md](comments.md))
+in [engineering](../engineering/STANDARD.md). The shared comment rubric ([comments](../comments/STANDARD.md))
 applies in full.
 
 ## Rules

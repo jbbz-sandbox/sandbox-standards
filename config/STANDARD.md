@@ -25,7 +25,7 @@ summary: Config & service wiring — inter-service URL/DNS conventions, env-var 
 # Config standard
 
 How services find and address each other. The shared comment rubric
-([comments.md](comments.md)) applies in full.
+([comments](../comments/STANDARD.md)) applies in full.
 
 ## Rules
 

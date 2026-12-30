@@ -15,7 +15,7 @@ summary: Command-line tools — exit codes, stdout for results and stderr for th
 # CLI standard
 
 For code that runs as a command. The globs also match tests and helpers in a `cli` folder,
-which can skip it. The shared comment rubric ([comments.md](comments.md)) applies in full.
+which can skip it. The shared comment rubric ([comments](../comments/STANDARD.md)) applies in full.
 
 ## Rules
 

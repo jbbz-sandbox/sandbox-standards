@@ -23,8 +23,8 @@ summary: React 19 rules — actions, use(), useOptimistic, Server Components and
 
 # React 19 standard
 
-For services on the `react-19` archetype. It adds to [ui.md](ui.md), and the shared comment
-rubric ([comments.md](comments.md)) applies in full. For performance rules (waterfalls,
+For services on the `react-19` archetype. It adds to [ui](../ui/STANDARD.md), and the shared comment
+rubric ([comments](../comments/STANDARD.md)) applies in full. For performance rules (waterfalls,
 bundles, re-renders), load the `vercel-react-best-practices` skill.
 
 ## Rules

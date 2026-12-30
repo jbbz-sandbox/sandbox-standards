@@ -19,8 +19,8 @@ summary: UI standard — accessibility, data fetching, render/effect ordering, h
 
 # UI standard
 
-The shared comment rubric ([comments.md](comments.md)) applies in full. The React API itself
-is in [react-19.md](react-19.md).
+The shared comment rubric ([comments](../comments/STANDARD.md)) applies in full. The React API itself
+is in [react-19](../react-19/STANDARD.md).
 
 ## Rules
 

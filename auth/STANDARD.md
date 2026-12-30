@@ -26,7 +26,7 @@ summary: Auth boundary — Auth0 audience scoping per service, ID-token vs acces
 
 Auth semantics at the service boundary. Config wiring for auth env vars is the
 `config` standard's concern; this standard owns the auth *meaning*. The shared
-comment rubric ([comments.md](comments.md)) applies in full.
+comment rubric ([comments](../comments/STANDARD.md)) applies in full.
 
 ## Rules
 

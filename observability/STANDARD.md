@@ -26,7 +26,7 @@ summary: Telemetry — OTel span/attribute conventions, structured logging, trac
 Telemetry conventions where instrumentation and logging are defined. (Spans and
 logs appear anywhere in business logic; this standard's glob covers the
 instrumentation/logging surface, where the conventions bite hardest.) The shared
-comment rubric ([comments.md](comments.md)) applies in full.
+comment rubric ([comments](../comments/STANDARD.md)) applies in full.
 
 ## Rules
 

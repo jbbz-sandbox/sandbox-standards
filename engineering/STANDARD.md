@@ -11,9 +11,9 @@ summary: Cross-cutting engineering constraints — architectural fit, additive &
 
 The cross-cutting constraints the **code artifact** must satisfy, independent of
 which file you are in. This is the universal architectural base — loaded on every
-code edit alongside the comment rubric ([comments.md](comments.md)), never gated
+code edit alongside the comment rubric ([comments](../comments/STANDARD.md)), never gated
 to a file type. It states the *posture*; the file-type mechanics that enforce it
-live in the domain standards this doc points at ([service.md](service.md) for the
+live in the domain standards this doc points at ([service](../service/STANDARD.md) for the
 service boundary in particular). Read those for the how; this for the always-true
 what.
 
@@ -26,7 +26,7 @@ what.
   interface. Never read another service's tables or join its data inside your
   own code. In a federated GraphQL graph, that means returning an `@key`
   reference and letting the router resolve it; the mechanics are in
-  [service.md](service.md).
+  [service](../service/STANDARD.md).
 - **Reuse the existing pattern before inventing one.** Look for how the
   system already does this job (how data is kept in sync, how search is served,
   where access is checked) and extend that; don't stand up a parallel mechanism
@@ -72,7 +72,7 @@ what.
   repurpose ones consumers depend on. A genuinely necessary breaking change
   becomes its own tracked deprecation with a migration path, not a side effect.
   The contract-evolution mechanics (deprecation logging to measure real usage)
-  are in [service.md](service.md).
+  are in [service](../service/STANDARD.md).
 - **Every risky change has a rollout story.** Anything with data movement or real
   risk names its feature flag, backfill path, and a way to disable it. A change
   with no rollback path is not ready to ship.
@@ -95,7 +95,7 @@ what.
 These are gates the code is written to and tested against — not aspirations.
 
 - **No N+1.** Resolvers must not fan out per-item queries; batch (dataloader) or
-  restructure. The batching mechanics live in [service.md](service.md); this is
+  restructure. The batching mechanics live in [service](../service/STANDARD.md); this is
   the flat prohibition that holds everywhere.
 - **An index is a precondition, not a follow-up.** A query pattern that needs an
   index doesn't ship without it — state the required index as part of the change.
@@ -141,6 +141,6 @@ These are gates the code is written to and tested against — not aspirations.
 
 | When you're doing | Read |
 |---|---|
-| touching the service boundary (REST/GraphQL, resilience, contract evolution, perf mechanics) | [service.md](service.md) |
+| touching the service boundary (REST/GraphQL, resilience, contract evolution, perf mechanics) | [service](../service/STANDARD.md) |
 | deciding whether a change is minimal / already-solved | `ponytail` (the decision ladder) |
 | shaping and opening the PR | `w9r-pr` (conventions), `w9r-review` (self-review) |

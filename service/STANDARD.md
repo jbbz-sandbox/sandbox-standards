@@ -33,7 +33,7 @@ summary: Service-boundary contract — REST/Nest conventions, GraphQL federation
 # Service standard
 
 The service boundary contract: how a service exposes REST/GraphQL and how it
-calls its dependencies. The shared comment rubric ([comments.md](comments.md))
+calls its dependencies. The shared comment rubric ([comments](../comments/STANDARD.md))
 applies in full.
 
 ## Rules

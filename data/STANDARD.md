@@ -15,9 +15,9 @@ summary: Data standard — Airflow ordering/scheduling requirements, epoch-ms co
 # Data standard
 
 > Placeholder module — extend as data-pipeline review nits accumulate (see the
-> living-document rule in [../code-style-guide.md](../code-style-guide.md)).
+> living-document rule in [werkmeister's code style guide](https://github.com/jbbz-sandbox/werkmeister/blob/HEAD/docs/code-style-guide.md)).
 
-The shared comment rubric ([comments.md](comments.md)) applies in full. Below are the
+The shared comment rubric ([comments](../comments/STANDARD.md)) applies in full. Below are the
 data-specific cases where a comment is earned.
 
 ## What justifies a comment
