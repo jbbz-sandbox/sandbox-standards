@@ -29,7 +29,7 @@ summary: Test boundaries in a distributed system — unit vs integration vs cont
 # Testing standard
 
 Where to draw test boundaries in a system of cooperating services. The shared
-comment rubric ([comments.md](comments.md)) applies in full.
+comment rubric ([comments](../comments/STANDARD.md)) applies in full.
 
 ## Rules
 

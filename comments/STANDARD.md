@@ -21,7 +21,7 @@ it tells the reader something the code cannot.
    decision, non-obvious constraints, units, invariants, ordering/scheduling requirements,
    external-system quirks, cross-service contracts, edge cases, and ticket references
    (e.g. `PROJ-1234`). If a competent reader couldn't infer it from the code, it belongs in
-   a comment. See the per-repo notes under [repos/](repos/) for the quirks that matter most
+   a comment. See the per-repo notes under [repos/](../repos/) for the quirks that matter most
    in each codebase.
 3. **Tighten survivors to one concise, useful line.** No banner art, no restating types,
    no narrating history that git already records. Keep docstrings that add value; drop

@@ -16,7 +16,7 @@ summary: TypeScript and Node — package boundaries, typed errors, cancellation 
 
 # TypeScript standard
 
-The shared comment rubric ([comments.md](comments.md)) applies in full.
+The shared comment rubric ([comments](../comments/STANDARD.md)) applies in full.
 
 ## Rules
 
@@ -37,7 +37,7 @@ The shared comment rubric ([comments.md](comments.md)) applies in full.
 - **A function that waits or does I/O takes an optional `signal: AbortSignal`** and passes
   it to every call that accepts one. Combine it with a timeout through
   `AbortSignal.any([AbortSignal.timeout(ms), ...(signal ? [signal] : [])])`, since `any`
-  throws on `undefined`. Which calls need a timeout is in [service.md](service.md).
+  throws on `undefined`. Which calls need a timeout is in [service](../service/STANDARD.md).
 - **A cancelled call is not a failure.** Let the abort reach the caller: don't retry it or
   log it as an error. Release what the call started, such as timers, listeners and child
   processes. A timeout is a failure, so tell the two apart by the signal's `reason`.
