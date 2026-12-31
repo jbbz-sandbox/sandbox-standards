@@ -62,6 +62,8 @@ applies in full.
 
 - **Federation `@key` ownership** — one subgraph owns an entity, others extend
   it; comment which and why the key fields were chosen.
+- **Another subgraph's data** — return the entity's `@key` reference and let the
+  router resolve it; don't fetch or join the owner's data in your own resolver.
 - **Relay connection shape** — paginated fields use the Relay shape with ONE
   shared non-null `PageInfo` and non-null `edges` — not a bespoke
   `{items, nextPage}` or a per-type `PageInfo`. See

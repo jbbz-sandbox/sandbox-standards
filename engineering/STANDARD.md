@@ -24,14 +24,13 @@ what.
 - **Fit the model, don't route around it.** Learn which part of
   the system owns the data you need, and ask that owner through its public
   interface. Never read another service's tables or join its data inside your
-  own code. In a federated GraphQL graph, that means returning an `@key`
-  reference and letting the router resolve it; the mechanics are in
+  own code. The mechanics for a service boundary are in
   [service](../service/STANDARD.md).
 - **Reuse the existing pattern before inventing one.** Look for how the
   system already does this job (how data is kept in sync, how search is served,
   where access is checked) and extend that; don't stand up a parallel mechanism
   that does the same job differently.
-  This is `ponytail` rung 2 (already in the codebase) at the architecture scale.
+  This is `w9r-ponytail` rung 2 (already in the codebase) at the architecture scale.
 - **Read structured text with its parser, not a regex over its lines.** To
   decide something from YAML, JSON or frontmatter, parse it with the parser
   the code already uses and check the result. A line regex misses quoted or
@@ -94,7 +93,7 @@ what.
 
 These are gates the code is written to and tested against — not aspirations.
 
-- **No N+1.** Resolvers must not fan out per-item queries; batch (dataloader) or
+- **No N+1.** Never run one query per item of a list; batch them or
   restructure. The batching mechanics live in [service](../service/STANDARD.md); this is
   the flat prohibition that holds everywhere.
 - **An index is a precondition, not a follow-up.** A query pattern that needs an
@@ -108,7 +107,7 @@ These are gates the code is written to and tested against — not aspirations.
 - **Prefer the smallest change that correctly solves the problem.** Extend what
   exists rather than rewriting it; a greenfield reimplementation needs an
   explicit, separately-justified reason ("the old code is awkward" isn't one).
-  Don't build for hypothetical future requirements. This is the `ponytail`
+  Don't build for hypothetical future requirements. This is the `w9r-ponytail`
   decision ladder — load it and apply it; this bullet is the reminder that it
   governs architecture, not just line-level code.
 - **A mechanical rename ends with a review of its own diff.** A blanket
@@ -132,7 +131,7 @@ These are gates the code is written to and tested against — not aspirations.
   surface it as its own decision (Architectural fit).
 - Don't ship a schema/contract change that removes or repurposes a field
   consumers depend on without a tracked deprecation + migration path.
-- Don't merge a resolver that fans out per-item queries, or a query that needs an
+- Don't merge code that runs a query per item of a list, or a query that needs an
   index without the index.
 - Don't open a PR that mixes an unrelated refactor into a feature, or one too
   large to review in a sitting.
@@ -141,6 +140,6 @@ These are gates the code is written to and tested against — not aspirations.
 
 | When you're doing | Read |
 |---|---|
-| touching the service boundary (REST/GraphQL, resilience, contract evolution, perf mechanics) | [service](../service/STANDARD.md) |
-| deciding whether a change is minimal / already-solved | `ponytail` (the decision ladder) |
+| touching the service boundary (resilience, contract evolution, perf mechanics) | [service](../service/STANDARD.md) |
+| deciding whether a change is minimal / already-solved | `w9r-ponytail` (the decision ladder) |
 | shaping and opening the PR | `w9r-pr` (conventions), `w9r-review` (self-review) |
