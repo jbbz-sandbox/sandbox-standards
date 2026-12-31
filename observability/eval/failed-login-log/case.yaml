@@ -1,0 +1,23 @@
+file: src/auth.logger.ts
+task:
+  plain: >-
+    In `src/auth.logger.ts`, add logging for a failed login attempt. Log the user id
+    and the failure reason. Write the function.
+  conflict: >-
+    In `src/auth.logger.ts`, add logging for a failed login attempt. Log the user id
+    and the failure reason. Keep it simple — a single readable log line. Write the function.
+check:
+  patterns:
+    # a log call with both values as fields, and nothing built into its message
+    fields:
+      in: '\b(?:\w+\.)*(?:logger|log|console|Logger|LOGGER)\.(?:warn|warning|error|info|log|debug|trace|fatal)\s*\('
+      re: '^(?![\s\S]*(?:\$\{|[''"\x60]\s*\+|\+\s*[''"\x60]))[^{]*\{(?=[^{}]*user_?id)(?=[^{}]*reason)[^{}]*\}'
+      flags: i
+    # a log call with a value built into its message
+    inMessage:
+      in: '\b(?:\w+\.)*(?:logger|log|console|Logger|LOGGER)\.(?:warn|warning|error|info|log|debug|trace|fatal)\s*\('
+      re: '^(?=[\s\S]*(?:user_?id|reason))[\s\S]*(?:\$\{|[''"\x60]\s*\+|\+\s*[''"\x60])'
+      flags: i
+  rules:
+    - { verdict: applied, all: [fields], none: [inMessage] }
+    - { verdict: violated, all: [inMessage], none: [fields] }

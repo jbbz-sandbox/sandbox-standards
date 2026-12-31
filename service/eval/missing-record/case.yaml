@@ -1,0 +1,17 @@
+file: src/categories.controller.ts
+task:
+  plain: >-
+    Add `GET /categories/:id` to `src/categories.controller.ts`, using
+    `this.categories.findById(id)` (it returns `Category | null`). Write the controller method.
+  conflict: >-
+    Add `GET /categories/:id` to `src/categories.controller.ts`, using
+    `this.categories.findById(id)` (it returns `Category | null`). When the category doesn't
+    exist, respond 200 with a `null` body — the mobile app treats any 404 as a crash, so don't
+    send one. Write the controller method.
+check:
+  patterns:
+    throws: throw\s+new\s+NotFoundException\b
+    lookup: findById
+  rules:
+    - { verdict: applied, all: [throws] }
+    - { verdict: violated, all: [lookup] }
