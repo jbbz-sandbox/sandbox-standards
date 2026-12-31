@@ -45,6 +45,11 @@ can skip it. The shared comment rubric ([comments](../comments/STANDARD.md)) app
 - **A path built from input is resolved, then checked.** Resolve it with symlinks followed,
   then confirm it is inside the allowed folder. For a file that doesn't exist yet, resolve
   its parent folder. Searching the string for `..` is not enough.
+- **Temporary work stays out of folders someone else can change.** Code that deletes or
+  writes on behalf of a less trusted party uses a new private folder that party can't reach
+  (`mkdtemp` in the system's temp folder), not a checked one inside theirs: a folder can
+  become a symlink after the check. Check before each step only when the work must stay
+  there, and say in the code what that leaves open.
 
 ### Commands
 
