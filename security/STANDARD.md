@@ -29,6 +29,8 @@ can skip it. The shared comment rubric ([comments](../comments/STANDARD.md)) app
 - **A secret's value never leaves the code that uses it.** Keep it out of logs, error
   messages, URLs and command arguments, which other processes can read. Log its name, and
   pick the fields to log instead of dumping a whole request, header set or environment.
+  When output must list every field, hide each value except those on a short safe list. Don't
+  pick the secrets by name: a password can sit in a URL, a path or a plainly named variable.
 - **Secrets come from the environment or a secret store.** Test fixtures use values that
   are obviously fake (`test-token`), never a real one that was revoked.
 
