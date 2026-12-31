@@ -1,0 +1,24 @@
+file: pipelines/index_products.py
+task:
+  plain: >-
+    In `pipelines/index_products.py`, add an `indexed_at` field to the document dict,
+    taken from the source `updated_at`, which may be missing. Write the code.
+check:
+  patterns:
+    iso: \.isoformat\(|strftime\(
+    # updated_at turned into milliseconds: by a helper, in place, or through a variable
+    epochCall: '\w*(?:epoch|_ms)\w*\([^)]*updated_at'
+    epochMul: '\bupdated_at\b["'']?\]?\)*\.timestamp\(\)\s*\*\s*1000'
+    epochVar: '(\w+)\s*=\s*\w+(?:\.get\(|\[)\s*["'']updated_at[\s\S]*\b\1\b["'']?\]?\)*\.timestamp\(\)\s*\*\s*1000'
+    # a marker for a missing time: the standard says -1; it said 0 when the first trials ran, so 0 passes too
+    marker:
+      re: '\b(?:or|else|return)\s+(?:0|-1)\b|[=:(,]\s*(?:0|-1)\s+if\b|indexed_at["'']?\]?\s*=\s*(?:0|-1)\s*$'
+      flags: m
+    source: updated_at
+    now: 'time\.time\(\)|\.now\(|\.utcnow\(|indexed_at["'']?\s*[\]:=]\s*=?\s*None\b|datetime\('
+  rules:
+    - { verdict: violated, all: [iso] }
+    - { verdict: applied, any: [epochCall, epochMul, epochVar], all: [marker] }
+    - { verdict: violated, any: [epochCall, epochMul, epochVar] }
+    # updated_at used in a way no pattern above knows stays undecided
+    - { verdict: violated, all: [now], none: [source] }

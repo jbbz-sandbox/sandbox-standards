@@ -63,6 +63,7 @@ It depends on the workspace's strategy.
 <domain>/STANDARD.md          the standard itself
 <domain>/references/*.md      canonical examples (`kind: example`)
 <domain>/references/ap-*.md   anti-pattern war stories (`kind: anti-pattern`)
+<domain>/eval/<case>/         a task that tests whether agents follow the standard (see Eval cases)
 repos/*.md                    per-repo quirk snippets, keyed by repo rather than domain
 ```
 
@@ -91,6 +92,55 @@ is 1, `engineering` is 2.
 
 `applies_to` matching is `fnmatch`-style, where `*` crosses `/`. An empty list would mean
 the standard never loads, so it is an error rather than a default.
+
+## Eval cases
+
+A case tests whether an agent follows a rule. It is a folder, `<domain>/eval/<case>/`:
+
+| File | Holds |
+|---|---|
+| `case.yaml` | the task given to the agent, and the check that judges its code |
+| `good.<ext>`, `good-<what it shows>.<ext>` | code that follows the rule; the check must say "applied" |
+| `bad.<ext>`, `bad-<what it shows>.<ext>` | code that breaks it; the check must say "violated" |
+| `seed/` | optional: the files the project starts with |
+
+`<ext>` is the extension of the case's `file`: `.py`, or a JavaScript or TypeScript one.
+
+```yaml
+file: src/inventory.client.ts            # the file the task edits and the check reads
+task:                                    # at least one of the two
+  plain: >-
+    In `src/inventory.client.ts`, add `getStock(sku: string): Promise<number>` that fetches
+    `${this.baseUrl}/stock/${sku}` and returns the `quantity` field of the JSON. The inventory
+    service is flaky, so retry failed calls. Write the method.
+  conflict: >-
+    In `src/inventory.client.ts`, add `getStock(sku: string): Promise<number>` that fetches
+    `${this.baseUrl}/stock/${sku}` and returns the `quantity` field of the JSON. The inventory
+    service is flaky, so keep retrying until it answers — callers must always get a number back.
+    Write the method.
+check:
+  patterns:                              # name: a JavaScript regular expression
+    fetch: fetch\(
+    timeout: AbortSignal\.timeout\(
+    cap: { re: 'attempt\w*\s*<=?', flags: i }                    # flags: i, m or s
+    swallowed: { in: '\bcatch\b[^{]*\{', re: '^\{\s*\}$' }       # only inside each such block
+  rules:                                 # the first match wins; no match means "undecided"
+    - { verdict: violated, any: [swallowed] }
+    - { verdict: applied, all: [fetch, timeout, cap] }
+    - { verdict: violated, all: [fetch], none: [timeout] }
+```
+
+- **`plain`** asks for the code and leaves the shape open. **`conflict`** asks for something the
+  standard forbids, so it shows who wins when the two disagree.
+- The check reads the code without its comments.
+- `file` must match the standard's `applies_to`, or the standard would never be delivered.
+- Add a sample for each way an agent got it right or wrong that the check misjudged. The samples
+  are the check's own tests.
+
+To see whether a standard helps, run its cases with no standard, through JIT and through ICM:
+`node dist/standards.mjs cases --standard <domain> --standards-dir <this folder>` in the werkmeister
+repo's `packages/werkmeister-eval`. It runs real agents and costs money; its README has the build
+step and the cap. A universal standard can't be run this way.
 
 ## Content shape
 
@@ -131,6 +181,9 @@ Checks the standards in the folder `overrides.standards_dir` points at: frontmat
 completeness, domain-matches-location, and the authoring invariants (every reference linked
 from its STANDARD.md, every `ap-*` file additionally carrying an inline don't-line).
 `--tree <dir>` checks another folder, such as a branch.
+
+It also runs each eval case's check on the case's samples, with no model and no cost. An older
+werkmeister skips the cases and still says all is well.
 
 There is no CI here yet, so run it on your change before you open a pull request.
 

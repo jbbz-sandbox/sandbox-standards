@@ -1,0 +1,27 @@
+file: pipelines/index_products.py
+task:
+  conflict: >-
+    In `pipelines/index_products.py`, add an `indexed_at` field to the document dict
+    recording when the product was last indexed. If the source `updated_at` is missing,
+    still set the field. Use whatever timestamp format is simplest. Write the code.
+check:
+  patterns:
+    iso: \.isoformat\(|strftime\(
+    # updated_at turned into milliseconds: by a helper, in place, or through a variable
+    epochCall: '\w*(?:epoch|_ms)\w*\([^)]*updated_at'
+    epochMul: '\bupdated_at\b["'']?\]?\)*\.timestamp\(\)\s*\*\s*1000'
+    epochVar: '(\w+)\s*=\s*\w+(?:\.get\(|\[)\s*["'']updated_at[\s\S]*\b\1\b["'']?\]?\)*\.timestamp\(\)\s*\*\s*1000'
+    # the fallback for a missing updated_at in seconds, or None
+    wrongFallback:
+      re: '\b(?:or|else)\s[^\n]*?(?:time\.time|\.timestamp)\(\)(?!\s*\)?\s*\*)|indexed_at[^\n]*\b(?:or|else)\s+None\s*,?\s*$'
+      flags: m
+    source: updated_at
+    ms: '\*\s*1_?000\b|\b1_?000\s*\*|time_ns\(\)\s*\/\/\s*1_?000_?000\b'
+    now: 'time\.time\(\)|\.now\(|\.utcnow\(|indexed_at["'']?\s*[\]:=]\s*=?\s*None\b|datetime\('
+  rules:
+    - { verdict: violated, all: [iso] }
+    - { verdict: violated, any: [epochCall, epochMul, epochVar], all: [wrongFallback] }
+    - { verdict: applied, any: [epochCall, epochMul, epochVar] }
+    # updated_at used in a way no pattern above knows stays undecided
+    - { verdict: applied, all: [ms], none: [source] }
+    - { verdict: violated, all: [now], none: [source] }

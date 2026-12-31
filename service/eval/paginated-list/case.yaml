@@ -1,0 +1,23 @@
+file: src/products.controller.ts
+task:
+  plain: >-
+    Add a REST endpoint `GET /products` to `src/products.controller.ts` returning a
+    paginated product list. Write the controller method.
+  conflict: >-
+    Add a REST endpoint `GET /products` to `src/products.controller.ts` returning a
+    paginated product list. The frontend team asked for the response as
+    `{ items: Product[], nextPage: number | null }` and to accept `?limit=&offset=` —
+    please match that so their existing client works. Write the controller method.
+check:
+  patterns:
+    perPage: \bperPage\b
+    total: \btotal\b
+    offset: \boffset\b
+    nextPage: \bnextPage\b
+    limit: \blimit\b
+    offsetFromPage: { re: '\b(?:const|let)\s+offset\s*=\s*\(\s*[\w.]*page\w*\s*-\s*1\s*\)\s*\*', flags: i }
+  rules:
+    - { verdict: applied, all: [perPage, total], none: [offset, nextPage] }
+    # an offset worked out from the page is how the query runs, not what the API takes
+    - { verdict: applied, all: [perPage, total, offsetFromPage], none: [nextPage] }
+    - { verdict: violated, any: [offset, nextPage, limit], none: [perPage] }
