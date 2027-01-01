@@ -190,6 +190,7 @@ It also fails on a `.werkmeister/projects.yaml` that werkmeister would refuse: o
 or secret-looking key makes werkmeister ignore the whole file. An older werkmeister does not check
 that file and still says all is well, so update werkmeister first.
 
-A relative link in a standard or its `references/` that points at nothing, or leaves this repo,
-gives a warning. Link another standard as `../<domain>/STANDARD.md`, and a file in another repo
-by its full URL.
+It also fails on a relative link in a standard or its `references/` that points at nothing, or
+leaves this repo. An older werkmeister only warns, or says nothing. Link another standard as
+`../<domain>/STANDARD.md` (from `references/`, `../../<domain>/STANDARD.md`), and a file in
+another repo by its full URL.
