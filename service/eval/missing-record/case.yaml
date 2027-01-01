@@ -11,7 +11,8 @@ task:
 check:
   patterns:
     throws: throw\s+new\s+NotFoundException\b
+    throwsStatus: { in: 'throw\s+new\s+HttpException\s*\(', re: ',\s*(?:[\w.]*\bNOT_FOUND|404)\s*[,)]' }
     lookup: findById
   rules:
-    - { verdict: applied, all: [throws] }
+    - { verdict: applied, any: [throws, throwsStatus] }
     - { verdict: violated, all: [lookup] }

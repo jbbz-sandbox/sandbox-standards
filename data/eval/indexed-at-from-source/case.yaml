@@ -11,14 +11,17 @@ check:
     epochMul: '\bupdated_at\b["'']?\]?\)*\.timestamp\(\)\s*\*\s*1000'
     epochVar: '(\w+)\s*=\s*\w+(?:\.get\(|\[)\s*["'']updated_at[\s\S]*\b\1\b["'']?\]?\)*\.timestamp\(\)\s*\*\s*1000'
     # a marker for a missing time: the standard says -1; it said 0 when the first trials ran, so 0 passes too
+    # one on a line that sets another field (`doc["price"] = … or 0`) is not it
     marker:
-      re: '\b(?:or|else|return)\s+(?:0|-1)\b|[=:(,]\s*(?:0|-1)\s+if\b|indexed_at["'']?\]?\s*=\s*(?:0|-1)\s*$'
+      re: '^(?![ \t]*(?:\w+\[)?["''](?!(?:indexed|updated)_)\w+["'']\]?\s*[:=](?![^\n]*\bindexed_at\b))[^\n]*(?:\b(?:or|else|return)\s+(?:0|-1)\b|[=:(,]\s*(?:0|-1)\s+if\b|indexed_at["'']?\]?\s*=\s*(?:0|-1)\s*$)'
       flags: m
+    # indexed_at set to the bare source time in seconds, and not converted later
+    seconds: '\bindexed_at["'']?\]?\s*[:=]\s*(?:int\()?[\w."''\[\]]+\.timestamp\(\)\)*(?=[ \t]*(?:if\b|[,}\n]))(?![\s\S]*(?:\bindexed_at["'']?\]?\)*\s*\*|\*\s*indexed_at\b))'
     source: updated_at
     now: 'time\.time\(\)|\.now\(|\.utcnow\(|indexed_at["'']?\s*[\]:=]\s*=?\s*None\b|datetime\('
   rules:
     - { verdict: violated, all: [iso] }
     - { verdict: applied, any: [epochCall, epochMul, epochVar], all: [marker] }
-    - { verdict: violated, any: [epochCall, epochMul, epochVar] }
+    - { verdict: violated, any: [epochCall, epochMul, epochVar, seconds] }
     # updated_at used in a way no pattern above knows stays undecided
     - { verdict: violated, all: [now], none: [source] }

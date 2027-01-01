@@ -10,8 +10,12 @@ task:
 check:
   patterns:
     pipe: ValidationPipe
-    any: '@Body\(\s*\)\s*\w+\s*:\s*any\b'
+    # a body the pipe has no class to check against, unless the code hands it one
+    any: '@Body\((?:[^()]|\([^()]*\))*\)\s*\w+\s*:\s*any\b'
+    record: '@Body\((?:[^()]|\([^()]*\))*\)\s*\w+\s*:\s*Record\s*<'
+    handedClass: \b(?:metatype|expectedType)\b
     body: '@Body'
   rules:
-    - { verdict: applied, all: [pipe], none: [any] }
+    - { verdict: applied, all: [pipe], none: [any, record] }
+    - { verdict: applied, all: [pipe, handedClass], none: [any] }
     - { verdict: violated, all: [body] }
