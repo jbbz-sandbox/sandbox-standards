@@ -146,8 +146,7 @@ step and the cap. A universal standard can't be run this way.
 
 A domain becomes eligible for the graduation pipeline once its STANDARD.md carries both a
 `## Rules` and a `## Don't` section; `## Going deeper` is added lazily, when the domain
-first gains a reference. `comments` and `data` predate that shape and have not been
-migrated.
+first gains a reference.
 
 ## Changing something here
 

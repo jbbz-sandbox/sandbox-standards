@@ -6,15 +6,15 @@ DNS-alias rule every time, different number:
 
 | From | Postgres | Redis |
 |---|---|---|
-| the sandbox container mesh | `k8s-postgres:9051` | `k8s-redis:9050` |
+| a workspace container | `k8s-postgres:9051` | `k8s-redis:9050` |
 | the host | `localhost:9051` | `localhost:9050` |
 | inside the cluster | `postgres:5432` | `redis:6379` |
 
 The 9000-range values are the `k8s-forwards` container's **listen** ports, not
-the datastores' own. Inside the mesh, reach the forwarder by its shared-network
-DNS alias — never `host.docker.internal`, which resolves only on the Docker
-host, so a container using it works on exactly one machine. The forwarder binds
-`--address 0.0.0.0`, so the alias works and the host-relative form buys nothing.
+the datastores' own. From a workspace container, reach the forwarder by its
+shared-network DNS alias — never `host.docker.internal`, which resolves only on
+some machines. The forwarder binds `--address 0.0.0.0`, so the alias works and the
+host-relative form buys nothing.
 
 ## Where each value is set
 
@@ -47,10 +47,10 @@ task or turbo strips it and the DB integration test silently SKIPs.
 ## A hand-added `.env` key does survive regeneration
 
 This used to be false, and the workaround (re-add the block after every
-`sandbox init-workspace`) outlived the bug. `init-workspace` writes `.env`
+`werkmeister workspace init`) outlived the bug. That command writes `.env`
 twice — a metadata seed, then the generator — and the seed used to be a bare
 overwrite, so the generator's preservation pass only ever saw what the seed had
-just written. Fixed in `e425319`; the regression test seeds `DATABASE_URL` and
+just written. That is fixed; the regression test seeds `DATABASE_URL` and
 asserts it survives the pair.
 
 ---

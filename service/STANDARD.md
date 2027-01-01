@@ -33,8 +33,7 @@ summary: Service-boundary contract — REST/Nest conventions, GraphQL federation
 # Service standard
 
 The service boundary contract: how a service exposes REST/GraphQL and how it
-calls its dependencies. The shared comment rubric ([comments](../comments/STANDARD.md))
-applies in full.
+calls its dependencies.
 
 ## Rules
 
@@ -72,8 +71,6 @@ applies in full.
   offset or bare DB id.
 - **Nullability as a contract choice** — a nullable field that tolerates a flaky
   upstream deserves a comment saying so, or the next editor "fixes" it to non-null.
-- **Sanitize external-system filters** — reject injection into `filter_by`-style
-  strings (keep the sanitizer in sync across every caller).
 
 ### Cross-service resilience
 
@@ -87,14 +84,15 @@ applies in full.
 
 ### Contract evolution
 
-- **Additive by default** — prefer additive changes to a published contract (REST
-  endpoint, GraphQL field/type, federation key). Don't start a
-  `v1/` prefix for one endpoint: a versioning scheme is a decision for the whole API.
 - **Breaking change is measured, not silent** — log a deprecation on the old path
   to measure real usage before removing it, rather than breaking callers in place.
+  Don't start a `v1/` prefix for one endpoint: a versioning scheme is a decision for
+  the whole API.
 
 ### Performance
 
+- **An index is a precondition, not a follow-up** — a query that needs an index
+  doesn't ship without it. Name the index in the change.
 - **Batch fan-out** — dataloader-batch resolver fan-out; deliberate non-batching
   only where the fan-out is bounded (and say so in a comment).
 - **Cache reads with a freshness contract** — stale-while-revalidate for tolerant
