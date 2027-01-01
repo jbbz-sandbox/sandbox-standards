@@ -16,7 +16,7 @@ summary: TypeScript and Node — package boundaries, typed errors, cancellation 
 
 # TypeScript standard
 
-The shared comment rubric ([comments](../comments/STANDARD.md)) applies in full.
+For TypeScript and Node code.
 
 ## Rules
 

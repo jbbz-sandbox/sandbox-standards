@@ -23,9 +23,8 @@ summary: React 19 rules — actions, use(), useOptimistic, Server Components and
 
 # React 19 standard
 
-For services on the `react-19` archetype. It adds to [ui](../ui/STANDARD.md), and the shared comment
-rubric ([comments](../comments/STANDARD.md)) applies in full. For performance rules (waterfalls,
-bundles, re-renders), load the `vercel-react-best-practices` skill.
+For services on the `react-19` archetype. It adds to [ui](../ui/STANDARD.md). For
+performance rules (waterfalls, bundles, re-renders), load the `vercel-react-best-practices` skill.
 
 ## Rules
 
@@ -37,7 +36,8 @@ bundles, re-renders), load the `vercel-react-best-practices` skill.
 - **A `"use server"` function is a public endpoint** (RSC frameworks only; see Server
   Components). Anyone can call it with any arguments.
   Validate its input and check the caller's authorization inside it, on the server, every
-  time. Never rely on the form or the client component that calls it.
+  time. Never rely on the form or the client component that calls it. Comment why the check
+  is enough: who can call it, and what it trusts.
 - **Return errors as state, throw only the unexpected.** An expected failure (validation,
   conflict) comes back through `useActionState`'s state. A thrown error reaches the nearest
   error boundary.
@@ -66,7 +66,8 @@ Only in an RSC framework (Next App Router, React Router RSC mode, Waku). A clien
 add `"use client"` or `"use server"` there.
 
 - **Server by default; `"use client"` marks the boundary.** Put it at the top of the file
-  that is the boundary, as far down the tree as possible, not on every file.
+  that is the boundary, as far down the tree as possible, not on every file. Comment why it
+  sits there when moving it would ship more JS.
 - **Props that cross the boundary are serializable and secret-free.** No functions (except
   server functions), class instances, tokens or whole database rows. Pass the fields the
   client renders.
@@ -88,12 +89,6 @@ add `"use client"` or `"use server"` there.
 
 - `ref` is a regular prop on function components; don't write new `forwardRef` wrappers.
 - Render a context directly as its provider: `<ThemeContext value={theme}>`.
-
-## What justifies a comment
-
-- Why a `"use client"` boundary sits where it does, when moving it would ship more JS.
-- Why a server function's check is enough (which caller can reach it and what it trusts).
-- Every `"use no memo"`, and every hand-written memoization in a compiled app.
 
 ## Don't
 

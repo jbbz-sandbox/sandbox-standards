@@ -20,7 +20,7 @@ summary: Security for server code — secrets, input at trust boundaries, SSRF, 
 # Security standard
 
 For server code: services, CLIs, workers and scripts. Code that runs only in the browser
-can skip it. The shared comment rubric ([comments](../comments/STANDARD.md)) applies in full.
+can skip it.
 
 ## Rules
 
@@ -52,6 +52,8 @@ can skip it. The shared comment rubric ([comments](../comments/STANDARD.md)) app
   (`mkdtemp` in the system's temp folder), not a checked one inside theirs: a folder can
   become a symlink after the check. Check before each step only when the work must stay
   there, and say in the code what that leaves open.
+- **A filter string for another system is sanitized.** Reject injection into
+  `filter_by`-style strings, and keep the sanitizer the same for every caller.
 
 ### Commands
 
