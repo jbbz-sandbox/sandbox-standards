@@ -45,10 +45,12 @@ Where to draw test boundaries in a system of cooperating services.
   calling onTaskUpdate") fails the whole run under load.
 - **Reproduce load-dependent failures with a stub or delay, never by saturating the
   host** — a test that fails "under load" gets a deterministic stand-in, such as a PATH
-  stub that sleeps past the limit. Keep 10 s or more between the stub's delay and the
-  limit, since starting a stub can take seconds on a busy host, and run it in the full
-  suite before shortening it. CPU hogs slow every workspace on the machine and can outlive
-  the run.
+  stub that sleeps past the limit. The stand-in causes the bad result itself (drops the
+  output, ends the process), not only the conditions for it: a test that stalled a reader to
+  lose output failed on a CI runner where none was lost. Keep 10 s or more
+  between the stub's delay and the limit, since starting a stub can take seconds on a busy
+  host, and run it in the full suite before shortening it. CPU hogs slow every workspace on
+  the machine and can outlive the run.
 - **A spawned child that can reach a real CLI gets a stub-only PATH** — when a test starts
   a process that may itself run `docker`, `gh`, `git push` or another CLI with side
   effects, set that child's `PATH` to the stub folder alone, never `stub:$PATH`, and its
