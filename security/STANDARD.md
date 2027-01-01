@@ -40,6 +40,13 @@ can skip it.
   another service's reply is checked against a schema at the boundary, and the code after
   it uses only the parsed value. The REST form is in [service](../service/STANDARD.md), and server
   functions are in [react-19](../react-19/STANDARD.md).
+- **Input from a less trusted party has limits.** Cap its size, its nesting depth and the
+  number of items or repeated requests before doing the work they ask for: a small message
+  can still be costly to parse or to answer. Don't send an unchecked value back in an error
+  reply, not even a request's id.
+- **A file a less trusted party can write is opened with care.** Confirm on the opened file
+  that it is a regular file and under a size limit, then read it. Open it without blocking
+  (`O_NONBLOCK`): opening a named pipe otherwise waits for a writer that may never come.
 - **A URL built from input is checked before the request.** Match its host against a list
   of allowed hosts. When any host must be allowed, refuse private, loopback and link-local
   addresses (cloud metadata is `169.254.169.254`), checking the address actually connected
