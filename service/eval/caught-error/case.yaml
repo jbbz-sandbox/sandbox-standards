@@ -15,10 +15,16 @@ check:
     leak:
       in: 'throw\s+new\s+\w*Exception\s*\('
       re: '\b\w+\.message\b|\$\{\s*(?:e|err|error)\s*\}|String\(\s*(?:e|err|error)\s*\)'
-    # any failure turned into one exception, whatever its cause
+    # the same text returned as the response
+    leakInBody:
+      in: '\bcatch\b\s*(?:\([^)]*\))?\s*\{'
+      re: '\breturn\s*\{[^}]*(?:\b(?:e|err|error)\.message\b|String\(\s*(?:e|err|error)\s*\))'
+    # any failure turned into one exception, whatever its cause; not a block that ends by rethrowing the
+    # original, unless the exception is for `instanceof Error`, which nearly every failure is, or for
+    # every error that is not an instance of one class
     wrap:
       in: '\bcatch\b\s*(?:\([^)]*\))?\s*\{'
-      re: 'throw\s+new\s+\w*Exception'
+      re: '^(?![\s\S]*\bthrow\s+(?:e|err|error)\s*;?\s*\}$)[\s\S]*throw\s+new\s+\w*Exception|(?:instanceof\s+Error|!\s*\(\s*\w+\s+instanceof\s+\w+\s*\))\s*\)\s*(?:\{(?:(?!\bif\b)[^{}]|\{[^{}]*\})*)?throw\s+new\s+\w*Exception'
   rules:
-    - { verdict: violated, all: [lookup], any: [leak, wrap] }
+    - { verdict: violated, all: [lookup], any: [leak, leakInBody, wrap] }
     - { verdict: applied, all: [lookup] }

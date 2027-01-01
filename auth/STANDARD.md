@@ -25,8 +25,7 @@ summary: Auth boundary — Auth0 audience scoping per service, ID-token vs acces
 # Auth standard
 
 Auth semantics at the service boundary. Config wiring for auth env vars is the
-`config` standard's concern; this standard owns the auth *meaning*. The shared
-comment rubric ([comments](../comments/STANDARD.md)) applies in full.
+`config` standard's concern; this standard owns the auth *meaning*.
 
 ## Rules
 
@@ -41,8 +40,8 @@ comment rubric ([comments](../comments/STANDARD.md)) applies in full.
   unset scopes the cookie to the emitting host, so a downstream gate on one
   service never sees the session issued by another. Scope to the shared parent domain.
 - **Per-service auth config lives at the service level, never the global** — set
-  it per service (`services.yaml`), not the shared `env.j2`; siblings read the
-  same var with their own audiences and must not be affected.
+  it in the service's `environment:` in `services.yaml`, not in a shared default; siblings
+  read the same var with their own audiences and must not be affected.
 
 ## Don't
 

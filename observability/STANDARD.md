@@ -18,15 +18,14 @@ task_signatures:
   - "correlation-id"
   - "distributed trace"
   - "tracing"
-summary: Telemetry — OTel span/attribute conventions, structured logging, trace/correlation-ID propagation across service hops.
+summary: Telemetry — OTel span/attribute conventions, structured logging, trace/correlation-ID propagation across service hops, summing time from parallel sources.
 ---
 
 # Observability standard
 
 Telemetry conventions where instrumentation and logging are defined. (Spans and
 logs appear anywhere in business logic; this standard's glob covers the
-instrumentation/logging surface, where the conventions bite hardest.) The shared
-comment rubric ([comments](../comments/STANDARD.md)) applies in full.
+instrumentation/logging surface, where the conventions bite hardest.)
 
 ## Rules
 
@@ -34,6 +33,10 @@ comment rubric ([comments](../comments/STANDARD.md)) applies in full.
   context so a request is one trace end-to-end, not orphaned spans.
 - **Log structured, not string-interpolated** — key/value fields, never a
   formatted sentence that can't be queried.
+- **Merge overlaps before summing time from parallel sources** — waits or durations
+  from parallel sessions, queues or workers can cover the same minutes. Merge each
+  kind's intervals (and all kinds' together for a remainder such as "working") before
+  summing. Test one partial and one full overlap.
 
 ## Don't
 

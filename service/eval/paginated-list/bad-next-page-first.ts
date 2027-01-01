@@ -1,0 +1,2 @@
+@Get()
+findAll(@Query('page') page = 1, @Query('perPage') perPage = 20) { return { nextPage, data, total, page, perPage }; }

@@ -19,8 +19,7 @@ summary: UI standard — accessibility, data fetching, render/effect ordering, h
 
 # UI standard
 
-The shared comment rubric ([comments](../comments/STANDARD.md)) applies in full. The React API itself
-is in [react-19](../react-19/STANDARD.md).
+The React API itself is in [react-19](../react-19/STANDARD.md).
 
 ## Rules
 
@@ -39,36 +38,25 @@ is in [react-19](../react-19/STANDARD.md).
 
 - **Loading, error and empty are three separate states, and each is shown.** An error never
   looks like an empty list, and it offers a way to try again.
-- **Requests that don't depend on each other start together.** A child that fetches only
-  after its parent's fetch has finished is a waterfall. The fixes are in the
-  `vercel-react-best-practices` skill.
+- **Requests that don't depend on each other start together.** Use `Promise.all`, or fetch in
+  the parent or the route loader. A child that fetches only after its parent's fetch has
+  finished is a waterfall.
 - **Each piece of server data has one owner**: the query library, the route loader or the
   framework's cache. Components read it from there and don't copy it into `useState`. The
   change that makes it stale also refreshes it.
 
-## What justifies a comment
+### Hydration and caching
 
-- **Render/effect ordering** — why an effect runs where it does, dependencies that are
-  deliberately omitted or included, and ordering constraints between effects.
-- **Hydration caveats** — anything that behaves differently between server render and
-  client hydration, or that would mismatch if moved.
-- **CDN cache-key versioning** — payload-shape changes that must bump a cache key, or
-  stale cached responses poison hydration for users on the old version.
+- **Comment what differs between server render and hydration**, or would mismatch if moved:
 
-The *what* is carried through good names, clear types, and small functions/components.
+  ```ts
+  // Set after mount: the server doesn't know the visitor's time zone, so formatting this
+  // during render would mismatch on hydration.
+  useEffect(() => setSentAt(new Date(iso).toLocaleTimeString()), [iso]);
+  ```
 
-## Idioms
-
-```ts
-// Set after mount: the server doesn't know the visitor's time zone, so formatting this
-// during render would mismatch on hydration.
-useEffect(() => setSentAt(new Date(iso).toLocaleTimeString()), [iso]);
-```
-
-## Before you write
-
-Could a competent reader infer this from the component + types alone? If yes, fix the
-name/structure. If no, write the shortest comment that closes the gap.
+- **A cached payload whose shape changes gets a new cache key.** Otherwise an old response
+  from the CDN breaks hydration.
 
 ## Don't
 

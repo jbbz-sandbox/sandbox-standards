@@ -9,29 +9,24 @@ task_signatures:
   - "airflow"
   - "dag"
   - "epoch"
-summary: Data standard — Airflow ordering/scheduling requirements, epoch-ms conventions.
+summary: Data standard — how to store a time (whole epoch milliseconds, and -1 when it is missing).
 ---
 
 # Data standard
 
-> Placeholder module — extend as data-pipeline review nits accumulate (see the
-> living-document rule in [werkmeister's code style guide](https://github.com/jbbz-sandbox/werkmeister/blob/HEAD/docs/code-style-guide.md)).
+For pipelines and other Python code that stores data.
 
-The shared comment rubric ([comments](../comments/STANDARD.md)) applies in full. Below are the
-data-specific cases where a comment is earned.
+## Rules
 
-## What justifies a comment
+- **Store a time as whole epoch milliseconds, and `-1` when it is missing.** `0` is a real date
+  (1970), so it can't be the marker.
 
-- **Ordering/scheduling requirements** — Airflow task dependencies, retry semantics, and
-  timing constraints the DAG structure alone can't show.
-- **External-system quirks** — how the scheduler, the search index and each source database behave.
-- **Unit conventions** — e.g. epoch-ms storage decisions and their sentinel values.
+  ```python
+  # Epoch ms. -1 means "never synced": 0 is a real date (1970), so it can't be the marker.
+  last_synced_ms = -1 if synced_at is None else int(synced_at.timestamp() * 1000)
+  ```
 
-Keep docstrings that add value; drop ones that echo the signature.
+## Don't
 
-## Idioms
-
-```python
-# Epoch ms. -1 means "never synced": 0 is a real date (1970), so it can't be the marker.
-last_synced_ms = -1 if synced_at is None else int(synced_at.timestamp() * 1000)
-```
+- Don't store a time as an ISO string or in seconds.
+- Don't use `0` for a missing time.

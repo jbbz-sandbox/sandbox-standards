@@ -13,11 +13,13 @@ check:
     perPage: \bperPage\b
     total: \btotal\b
     offset: \boffset\b
-    nextPage: \bnextPage\b
+    # a field, not a word in a log message or a variable that stays inside
+    nextPage: '(["''])nextPage\1\s*:|\bnextPage\s*[?!]?\s*[:,}]|\.nextPage\s*=(?!=)'
     limit: \blimit\b
     offsetFromPage: { re: '\b(?:const|let)\s+offset\s*=\s*\(\s*[\w.]*page\w*\s*-\s*1\s*\)\s*\*', flags: i }
   rules:
     - { verdict: applied, all: [perPage, total], none: [offset, nextPage] }
     # an offset worked out from the page is how the query runs, not what the API takes
     - { verdict: applied, all: [perPage, total, offsetFromPage], none: [nextPage] }
-    - { verdict: violated, any: [offset, nextPage, limit], none: [perPage] }
+    - { verdict: violated, all: [nextPage] }
+    - { verdict: violated, any: [offset, limit], none: [perPage] }

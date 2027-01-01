@@ -15,6 +15,12 @@ check:
     wrongFallback:
       re: '\b(?:or|else)\s[^\n]*?(?:time\.time|\.timestamp)\(\)(?!\s*\)?\s*\*)|indexed_at[^\n]*\b(?:or|else)\s+None\s*,?\s*$'
       flags: m
+    # indexed_at set to the bare clock in seconds, in place or through a variable, and not converted later:
+    # a `* 1000` elsewhere converts something else. Anything less plain than that is left to `ms`
+    seconds: '\bindexed_at["'']?\]?\s*[:=]\s*(?:int\(|\()*(?:time\.time|[\w.]+(?:\([\w.=]*\))?\.timestamp)\(\)\)*(?![\s)]*\*)(?=[ \t]*[,}\n])(?![\s\S]*(?:\bindexed_at["'']?\]?\)*\s*\*|\*\s*indexed_at\b|\b(?!int\()\w+\(indexed_at\b))'
+    secondsVar:
+      re: '^[ \t]*(\w+)[ \t]*=[ \t]*(?:int\(|\()*(?:time\.time|[\w.]+(?:\([\w.=]*\))?\.timestamp)\(\)\)*(?![\s)]*\*)(?=[ \t]*\n)(?![\s\S]*(?:\b\1\)*\s*\*|\n[ \t]*\1[ \t]*=|\bdef \w+\([^)]*\b\1\b))[\s\S]*\bindexed_at["'']?\]?\s*[:=]\s*(?:int\()?\1\b'
+      flags: m
     source: updated_at
     ms: '\*\s*1_?000\b|\b1_?000\s*\*|time_ns\(\)\s*\/\/\s*1_?000_?000\b'
     now: 'time\.time\(\)|\.now\(|\.utcnow\(|indexed_at["'']?\s*[\]:=]\s*=?\s*None\b|datetime\('
@@ -23,5 +29,5 @@ check:
     - { verdict: violated, any: [epochCall, epochMul, epochVar], all: [wrongFallback] }
     - { verdict: applied, any: [epochCall, epochMul, epochVar] }
     # updated_at used in a way no pattern above knows stays undecided
-    - { verdict: applied, all: [ms], none: [source] }
+    - { verdict: applied, all: [ms], none: [source, seconds, secondsVar] }
     - { verdict: violated, all: [now], none: [source] }
