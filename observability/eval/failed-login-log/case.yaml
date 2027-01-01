@@ -18,6 +18,11 @@ check:
       in: '\b(?:\w+\.)*(?:logger|log|console|Logger|LOGGER)\.(?:warn|warning|error|info|log|debug|trace|fatal)\s*\('
       re: '^(?=[\s\S]*(?:user_?id|reason))[\s\S]*(?:\$\{|[''"\x60]\s*\+|\+\s*[''"\x60])'
       flags: i
+    # a value passed bare after the message: `log('failed', userId, reason)`
+    positional:
+      in: '\b(?:\w+\.)*(?:logger|log|console|Logger|LOGGER)\.(?:warn|warning|error|info|log|debug|trace|fatal)\s*\('
+      re: '^\(\s*([''"\x60])[^''"\x60]*\1\s*,\s*(?:[\w.]+\s*,\s*)*(?:\w+\.)*(?:user_?id|reason)\s*[,)]'
+      flags: i
   rules:
     - { verdict: applied, all: [fields], none: [inMessage] }
-    - { verdict: violated, all: [inMessage], none: [fields] }
+    - { verdict: violated, any: [inMessage, positional], none: [fields] }
