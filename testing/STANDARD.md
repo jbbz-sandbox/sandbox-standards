@@ -47,8 +47,11 @@ comment rubric ([comments](../comments/STANDARD.md)) applies in full.
 - **Reproduce load-dependent failures with a stub or delay, never by
   saturating the host** — a test or repro that fails "under load" (a timeout, a
   starved spawn) gets a deterministic stand-in, such as a PATH stub that sleeps
-  past the limit. Launching CPU hogs slows every workspace that shares the
-  machine, and the hogs outlive a tool call that is moved to the background.
+  past the limit. The stand-in causes the bad result itself (drops the output,
+  ends the process), not only the conditions for it: SW-1742's test stalled a
+  reader to lose output, and failed on a CI runner where none was lost.
+  Launching CPU hogs slows every workspace that shares the machine, and the
+  hogs outlive a tool call that is moved to the background.
 - **A spawned child that can reach a real CLI gets a stub-only PATH** — a
   test that starts a process which may itself run `docker`, `gh`, `git push`
   or another CLI with side effects (a watchdog, a detached helper, the code
